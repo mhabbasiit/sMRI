@@ -152,8 +152,7 @@ conda activate smri
 pip install numpy nibabel SimpleITK matplotlib tqdm templateflow pandas
 
 # 1) configure
-cp config.example.py config.py
-# edit config.py (private paths, thresholds)
+# open the existing config.py and set the paths for your environment
 
 # 2) brain extraction
 python skullstrip.py
