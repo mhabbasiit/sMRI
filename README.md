@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/714218f0-5ed3-46a6-9db5-d1777e91f46f
+
 # Structural MRI Processing Pipeline
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17503175.svg)](https://doi.org/10.5281/zenodo.17503175)
 
