@@ -55,7 +55,7 @@ def parse_arguments():
         description='Register T1w and T2w brain images to MNI space using two-stage registration (rigid + affine).'
     )
     parser.add_argument('--subject', type=str, default=None,
-                        help='Process only a specific subject (e.g., ON93426 or sub-ON93426)')
+                        help='Process only a specific subject (e.g., ON12345 or sub-ON12345)')
     return parser.parse_args()
 
 # Note: Subject and session extraction functions removed - using discover() instead

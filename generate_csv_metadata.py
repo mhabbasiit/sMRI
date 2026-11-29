@@ -157,7 +157,7 @@ class CSVMetadataGenerator:
         which indicates BIDS-formatted subject directories.
         
         Returns:
-            List[str]: Sorted list of subject IDs (e.g., ['sub-ON00001', 'sub-ON00002', ...])
+            List[str]: Sorted list of subject IDs (e.g., ['sub-ON12345', ...])
         """
         try:
             if not os.path.exists(self.registration_dir):
@@ -254,7 +254,7 @@ class CSVMetadataGenerator:
         Get metadata for a specific subject with encoded categorical variables.
         
         Args:
-            subject_id: Subject ID (e.g., 'sub-ON99943')
+            subject_id: Subject ID (e.g., 'sub-ON12345')
             
         Returns:
             Dict[str, str]: Subject metadata including age and encoded sex/handedness
