@@ -18,21 +18,47 @@ The structure of this README mirrors the DTI project style: **Prerequisites → 
 
 ---
 
-## Prerequisites
+## Requirements
 
-- **Python** ≥ 3.8
-- Python packages: `numpy`, `nibabel`, `SimpleITK`, `matplotlib`, `tqdm`, `templateflow`, `pandas`
+- **Python 3.10** and the package versions pinned in `requirements.txt`: these are the versions the tests run against, taken from the `smri` conda environment (Python 3.10.21). Install with `pip install -r requirements.txt`.
+- **Supplied by the user** (not included in this repository or its container):
 - **SynthStrip** via one of:
   - **Singularity** image: `freesurfer/synthstrip:latest` (recommended)
   - **Docker** image: `freesurfer/synthstrip:latest`
   - **FreeSurfer** installation with `mri_synthstrip` in `$FREESURFER_HOME/bin`
+  - **dcm2niix** in `PATH`, only for `dicom_to_nifti.py`
+  - (Optional) GPU with CUDA drivers, only for the `holoscan/` variant
 - (Optional) **TemplateFlow** cache (auto‑downloads `MNI152NLin2009cAsym` template)
 - (Optional) **conda** for environment management
 > Example env setup
 ```bash
 conda create -y -n smri python=3.10
 conda activate smri
-pip install numpy nibabel SimpleITK matplotlib tqdm templateflow pandas
+pip install -r requirements.txt
+```
+
+## Tests
+
+Smoke tests check that every script compiles, that the entry points print `--help`, and the path helpers in `structure_resolver.py`. They need no imaging data and no external tools. `holoscan/` is not covered.
+
+```bash
+pip install -r requirements.txt pytest==8.3.3
+python -m pytest tests
+```
+
+## Container
+
+The `Dockerfile` builds an image with the Python stages only: the scripts in this repository and the packages in `requirements.txt` (Python 3.10.21). It does **not** contain SynthStrip, FreeSurfer, dcm2niix or `holoscan/`. `skullstrip.py` therefore needs SynthStrip on the host, and `dicom_to_nifti.py` needs dcm2niix. Use the image for registration (`reg.py`), post-processing (`postprocess_mni_mask_zscore_crop.py`), QC (`structural_qc.py`) and `generate_csv_metadata.py`.
+
+```bash
+docker build -t smri-pipeline .
+
+# Mount your config.py, and the input and output directories it refers to at the same path
+docker run --rm \
+  -v /path/to/config.py:/opt/smri/config.py:ro \
+  -v /path/to/input:/path/to/input:ro \
+  -v /path/to/output:/path/to/output \
+  smri-pipeline python reg.py
 ```
 
 ---
@@ -155,7 +181,7 @@ python generate_csv_metadata.py
 # 0) (optional) create environment
 conda create -y -n smri python=3.10
 conda activate smri
-pip install numpy nibabel SimpleITK matplotlib tqdm templateflow pandas
+pip install -r requirements.txt
 
 # 1) configure
 # open the existing config.py and set the paths for your environment
