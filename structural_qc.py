@@ -1067,7 +1067,7 @@ class StructuralQC:
 def main():
     """Main function"""
     parser = argparse.ArgumentParser(description='Structural MRI Quality Control')
-    parser.add_argument('--subject', help='Process specific subject (e.g., sub-ON62003)')
+    parser.add_argument('--subject', help='Process specific subject (e.g., sub-ON12345)')
     
     args = parser.parse_args()
     

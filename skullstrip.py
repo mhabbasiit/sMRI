@@ -434,7 +434,7 @@ def main():
     """Main function to run the brain extraction pipeline."""
     parser = argparse.ArgumentParser(description="Brain extraction using FreeSurfer SynthStrip")
     parser.add_argument("--subject", type=str, default=None,
-                        help="Process only a specific subject (e.g., ON93426 or sub-ON93426)")
+                        help="Process only a specific subject (e.g., ON12345 or sub-ON12345)")
     
     args = parser.parse_args()
 
@@ -443,7 +443,7 @@ def main():
     # Override SUBJECTS if specific subject requested
     global SUBJECTS
     if args.subject:
-        # Handle both formats: ON93426 or sub-ON93426
+        # Handle both formats: ON12345 or sub-ON12345
         subject_id = args.subject.replace('sub-', '')
         SUBJECTS = [subject_id]
     
