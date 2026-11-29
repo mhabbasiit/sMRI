@@ -43,23 +43,14 @@ try:
         STAGE_ROOTS, STRUCTURE
     )
     from structure_resolver import discover, make_path
+    from log_setup import setup_logging
 except ImportError as e:
     print(f"ERROR: Could not import required configuration from config.py or structure_resolver.py")
     print(f"Import error: {e}")
     print("Please ensure config.py and structure_resolver.py are properly configured.")
     exit(1)
 
-# Set up logging
-os.makedirs(LOG_DIR, exist_ok=True)
-timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-logging.basicConfig(
-    level=LOG_LEVEL,
-    format=LOG_FORMAT,
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler(os.path.join(LOG_DIR, f'skullstrip_{timestamp}.log'))
-    ]
-)
+# Logging is configured in main() so that importing this module has no side effects
 logger = logging.getLogger('synthstrip')
 
 def perform_quality_check(output_brain_file, input_raw_file, qc_dir, qc_root, modality, subject, session):
@@ -446,6 +437,8 @@ def main():
                         help="Process only a specific subject (e.g., ON93426 or sub-ON93426)")
     
     args = parser.parse_args()
+
+    setup_logging(LOG_DIR, 'skullstrip', LOG_LEVEL, LOG_FORMAT)
     
     # Override SUBJECTS if specific subject requested
     global SUBJECTS

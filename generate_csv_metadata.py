@@ -32,23 +32,15 @@ from datetime import datetime
 try:
     from config import *
     from structure_resolver import discover
+    from log_setup import setup_logging
 except ImportError:
     print("Error: Could not import config.py or structure_resolver.py. Make sure they're in the same directory.")
     sys.exit(1)
 
-# Setup logging with timestamped log files in LOG_DIR (like other scripts)
-os.makedirs(LOG_DIR, exist_ok=True)
-timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+# Logging (timestamped log file in LOG_DIR, like other scripts) is configured in main()
+# so that importing this module has no side effects
 raw_lvl = getattr(sys.modules['config'], 'CSV_LOG_LEVEL', 'INFO')
 csv_log_level = getattr(logging, str(raw_lvl).upper(), logging.INFO)
-logging.basicConfig(
-    level=csv_log_level,
-    format=LOG_FORMAT,
-    handlers=[
-        logging.FileHandler(os.path.join(LOG_DIR, f'generate_csv_metadata_{timestamp}.log')),
-        logging.StreamHandler()
-    ]
-)
 logger = logging.getLogger(__name__)
 
 def _safe_exists(p: Optional[str]) -> bool:
@@ -396,6 +388,7 @@ def main():
     3. Print comprehensive statistics
     4. Handle any errors gracefully
     """
+    setup_logging(LOG_DIR, 'generate_csv_metadata', csv_log_level, LOG_FORMAT, file_first=True)
     try:
         start_time = time.time()
         logger.info("Starting CSV metadata generation...")

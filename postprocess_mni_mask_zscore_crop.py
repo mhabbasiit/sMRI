@@ -38,18 +38,9 @@ from config import (
     STAGE_ROOTS, STRUCTURE
 )
 from structure_resolver import discover, make_path
+from log_setup import setup_logging
 
-# Set up logging
-os.makedirs(LOG_DIR, exist_ok=True)
-timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-logging.basicConfig(
-    level=LOG_LEVEL,
-    format=LOG_FORMAT,
-    handlers=[
-        logging.StreamHandler(),
-        logging.FileHandler(os.path.join(LOG_DIR, f'postprocess_{timestamp}.log'))
-    ]
-)
+# Logging is configured in main() so that importing this module has no side effects
 logger = logging.getLogger('postprocess')
 
 
@@ -340,6 +331,8 @@ def main():
     parser = argparse.ArgumentParser(description="Post-process registration outputs: warp masks to MNI, masked Z-score, and crop.")
     parser.add_argument("--subject", type=str, help="Process only this specific subject (e.g., sub-ON12345)")
     args = parser.parse_args()
+
+    setup_logging(LOG_DIR, 'postprocess', LOG_LEVEL, LOG_FORMAT)
 
     # Load all paths and settings from config
     apply_n4 = POSTPROCESS_APPLY_N4
