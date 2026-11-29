@@ -43,6 +43,8 @@ def repo_copy(tmp_path):
 
 @pytest.mark.parametrize("script", ENTRY_POINTS)
 def test_help(script, repo_copy):
+    if script == "dicom_to_nifti.py" and shutil.which("dcm2niix") is None:
+        pytest.skip("dicom_to_nifti.py checks for dcm2niix before parsing arguments")
     result = subprocess.run([sys.executable, script, "--help"], cwd=repo_copy,
                             capture_output=True, text=True, timeout=600)
     assert result.returncode == 0, result.stdout + result.stderr
