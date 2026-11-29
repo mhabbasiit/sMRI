@@ -22,10 +22,10 @@ The structure of this README mirrors the DTI project style: **Prerequisites → 
 
 - **Python 3.10** and the package versions pinned in `requirements.txt`: these are the versions the tests run against, taken from the `smri` conda environment (Python 3.10.21). Install with `pip install -r requirements.txt`.
 - **Supplied by the user** (not included in this repository or its container):
-- **SynthStrip** via one of:
-  - **Singularity** image: `freesurfer/synthstrip:latest` (recommended)
-  - **Docker** image: `freesurfer/synthstrip:latest`
-  - **FreeSurfer** installation with `mri_synthstrip` in `$FREESURFER_HOME/bin`
+  - **SynthStrip** via one of:
+    - **Singularity** image: `freesurfer/synthstrip:latest` (recommended)
+    - **Docker** image: `freesurfer/synthstrip:latest`
+    - **FreeSurfer** installation with `mri_synthstrip` in `$FREESURFER_HOME/bin`
   - **dcm2niix** in `PATH`, only for `dicom_to_nifti.py`
   - (Optional) GPU with CUDA drivers, only for the `holoscan/` variant
 - (Optional) **TemplateFlow** cache (auto‑downloads `MNI152NLin2009cAsym` template)
